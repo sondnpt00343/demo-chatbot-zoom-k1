@@ -7,6 +7,7 @@ import { ROUTES } from '@/config/routes.const'
 const Login = lazy(() => import('@/pages/Login'))
 const Register = lazy(() => import('@/pages/Register'))
 const Chat = lazy(() => import('@/pages/Chat'))
+const ChatBot = lazy(() => import('@/pages/ChatBot'))
 const Profile = lazy(() => import('@/pages/Profile'))
 const NewChat = lazy(() => import('@/pages/NewChat'))
 const Users = lazy(() => import('@/pages/Users'))
@@ -44,6 +45,14 @@ function App() {
             element={
               <PrivateRoute>
                 {withSuspense(Chat)}
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="chatbot"
+            element={
+              <PrivateRoute>
+                {withSuspense(ChatBot)}
               </PrivateRoute>
             }
           />
